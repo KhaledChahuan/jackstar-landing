@@ -116,6 +116,9 @@
   }
   .btn-primary:hover { background: #e6000c; transform: translateY(-2px); }
   .btn-ico { width: 17px; height: 17px; flex-shrink: 0; }
+  /* Botón secundario: contorno, para que "Pide online" sea el protagonista */
+  .btn-ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1px rgba(240,236,228,.35); }
+  .btn-ghost:hover { background: rgba(240,236,228,.08); box-shadow: inset 0 0 0 1px rgba(240,236,228,.7); }
   .hero-scroll {
     position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
     display: flex; flex-direction: column; align-items: center; gap: .5rem;
@@ -493,7 +496,8 @@
 
   /* PIDE ONLINE: botón con candado hasta la apertura y etiqueta "Nuevo" */
   .online-wrap { position: relative; display: inline-flex; flex-direction: column; }
-  .btn-online { position: relative; animation: onlinePulse 2.6s ease-in-out infinite; }
+  .btn-online { position: relative; animation: onlinePulse 2.6s ease-in-out infinite; padding: 1.15rem 2.9rem; font-size: .95rem; font-weight: 500; box-shadow: 0 10px 30px -8px rgba(200,0,10,.75); }
+  .btn-online .btn-ico { width: 20px; height: 20px; }
   .btn-online .ico-lock { display: none; }
   .btn-online.is-locked { background: #1d1b17; color: var(--gold); box-shadow: inset 0 0 0 1px rgba(201,168,76,.55); cursor: not-allowed; animation: none; }
   .btn-online.is-locked:hover { background: #24211b; transform: none; }
@@ -520,7 +524,7 @@
     font-size: .68rem; letter-spacing: .08em; color: rgba(240,236,228,.55); white-space: nowrap;
   }
   .online-cuenta:empty { display: none; }
-  @keyframes onlinePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(200,0,10,.55); } 50% { box-shadow: 0 0 0 10px rgba(200,0,10,0); } }
+  @keyframes onlinePulse { 0%,100% { box-shadow: 0 10px 30px -8px rgba(200,0,10,.75), 0 0 0 0 rgba(200,0,10,.6); } 50% { box-shadow: 0 10px 30px -8px rgba(200,0,10,.75), 0 0 0 14px rgba(200,0,10,0); } }
   @keyframes nuevoShine { 0%,55% { transform: translateX(-120%); } 85%,100% { transform: translateX(120%); } }
   @keyframes onlineShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
 
@@ -688,7 +692,7 @@
     <li><a href="#carta">Carta</a></li>
     <li><a href="#locales">Locales</a></li>
     <li><a href="#club">Club</a></li>
-    <li><a href="#carta" class="nav-cta">Ver la carta</a></li>
+    <li><a href="#carta" class="nav-cta">Carta del restaurante</a></li>
   </ul>
 </nav>
 
@@ -715,8 +719,8 @@
       </a>
       <span class="online-cuenta js-online-cuenta"></span>
     </div>
-    <a href="#carta" class="btn-primary"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6.2C4 5.08 4 4.52 4.218 4.092c.192-.376.498-.682.874-.874C5.52 3 6.08 3 7.2 3h9.6c1.12 0 1.68 0 2.108.218.376.192.682.498.874.874C20 4.52 20 5.08 20 6.2V17H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14M9 7h6M9 11h6m4 6v4"/></svg><span>Ver la carta</span></a>
-    <a href="#locales" class="btn-primary"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c3.5-3.6 7-6.824 7-10.8C19 6.224 15.866 3 12 3S5 6.224 5 10.2C5 14.176 8.5 17.4 12 21Z"/></svg><span>Encuéntranos</span></a>
+    <a href="#carta" class="btn-primary btn-ghost"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6.2C4 5.08 4 4.52 4.218 4.092c.192-.376.498-.682.874-.874C5.52 3 6.08 3 7.2 3h9.6c1.12 0 1.68 0 2.108.218.376.192.682.498.874.874C20 4.52 20 5.08 20 6.2V17H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14M9 7h6M9 11h6m4 6v4"/></svg><span>Carta del restaurante</span></a>
+    <a href="#locales" class="btn-primary btn-ghost"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c3.5-3.6 7-6.824 7-10.8C19 6.224 15.866 3 12 3S5 6.224 5 10.2C5 14.176 8.5 17.4 12 21Z"/></svg><span>Encuéntranos</span></a>
   </div>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
@@ -887,7 +891,7 @@
       <div class="burger-mes-name">Trufada</div>
       <p class="burger-mes-desc">Para los hamburgueseros más exigentes. Pan de papa artesanal, blend Angus argentino, queso mantecoso, champiñones salteados a la mantequilla, lechuga fresca y nuestra salsa secreta de trufas negras. El dúo de champiñones y salsa de trufas la convierte en una experiencia única — intensa, sofisticada y difícil de olvidar.</p>
       <div class="burger-mes-acciones" style="display:flex; flex-wrap:wrap; gap:1.2rem; align-items:center;">
-        <a href="#carta" class="btn-gold">Ver la carta →</a>
+        <a href="#carta" class="btn-gold">Carta del restaurante →</a>
         <button type="button" class="btn-wsp" onclick="abrirPedido()">
       <svg class="wsp-arrow wsp-arrow-left" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       <span class="wsp-label">Pedir ahora</span>
@@ -1087,7 +1091,7 @@
   <div class="cta-buttons reveal">
     <a href="#locales" class="btn-primary"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c3.5-3.6 7-6.824 7-10.8C19 6.224 15.866 3 12 3S5 6.224 5 10.2C5 14.176 8.5 17.4 12 21Z"/></svg><span>Ver dónde estamos</span></a>
     <button type="button" class="btn-primary" onclick="abrirPedido()"><svg class="btn-ico" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M26.576 5.363c-2.69-2.69-6.406-4.354-10.511-4.354-8.209 0-14.865 6.655-14.865 14.865 0 2.732.737 5.291 2.022 7.491l-.038-.07-2.109 7.702 7.879-2.067c2.051 1.139 4.498 1.809 7.102 1.809h.006c8.209-.003 14.862-6.659 14.862-14.868 0-4.103-1.662-7.817-4.349-10.507zM16.062 28.228h-.005c-2.319 0-4.489-.64-6.342-1.753l.056.031-.451-.267-4.675 1.227 1.247-4.559-.294-.467c-1.185-1.862-1.889-4.131-1.889-6.565 0-6.822 5.531-12.353 12.353-12.353s12.353 5.531 12.353 12.353c0 6.822-5.53 12.353-12.353 12.353zM22.838 18.977c-.371-.186-2.197-1.083-2.537-1.208-.341-.124-.589-.185-.837.187-.246.371-.958 1.207-1.175 1.455-.216.249-.434.279-.805.094-1.15-.466-2.138-1.087-2.997-1.852l.01.009c-.799-.74-1.484-1.587-2.037-2.521l-.028-.052c-.216-.371-.023-.572.162-.757.167-.166.372-.434.557-.65.146-.179.271-.384.366-.604l.006-.017c.043-.087.068-.188.068-.296 0-.131-.037-.253-.101-.357l.002.003c-.094-.186-.836-2.014-1.145-2.758-.302-.724-.609-.625-.836-.637-.216-.01-.464-.012-.712-.012-.395.01-.746.188-.988.463l-.001.002c-.802.761-1.3 1.834-1.3 3.023 0 .026 0 .053.001.079l-.001-.004c.131 1.467.681 2.784 1.527 3.857l-.012-.015c1.604 2.379 3.742 4.282 6.251 5.564l.94.043c.548.248 1.25.513 1.968.74l.149.041c.442.14.951.221 1.479.221.303 0 .601-.027.889-.078l-.031.004c1.069-.223 1.956-.868 2.497-1.749l.009-.017c.165-.366.261-.793.261-1.242 0-.185-.016-.366-.047-.542l.003.019c-.092-.155-.34-.247-.712-.434z"/></svg><span>Pedir ahora</span></button>
-    <a href="#carta" class="btn-primary"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6.2C4 5.08 4 4.52 4.218 4.092c.192-.376.498-.682.874-.874C5.52 3 6.08 3 7.2 3h9.6c1.12 0 1.68 0 2.108.218.376.192.682.498.874.874C20 4.52 20 5.08 20 6.2V17H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14M9 7h6M9 11h6m4 6v4"/></svg><span>Ver la carta</span></a>
+    <a href="#carta" class="btn-primary"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6.2C4 5.08 4 4.52 4.218 4.092c.192-.376.498-.682.874-.874C5.52 3 6.08 3 7.2 3h9.6c1.12 0 1.68 0 2.108.218.376.192.682.498.874.874C20 4.52 20 5.08 20 6.2V17H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14M9 7h6M9 11h6m4 6v4"/></svg><span>Carta del restaurante</span></a>
   </div>
 </section>
 
